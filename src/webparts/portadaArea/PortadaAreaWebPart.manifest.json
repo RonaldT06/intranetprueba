@@ -1,0 +1,32 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/spfx/client-side-web-part-manifest.schema.json",
+  "id": "906c03a3-978d-4bc7-b812-1f88426c5f9b",
+  "alias": "PortadaAreaWebPart",
+  "componentType": "WebPart",
+  "version": "*",
+  "manifestVersion": 2,
+  "requiresCustomScript": false,
+  "supportedHosts": ["SharePointWebPart", "TeamsPersonalApp", "TeamsTab", "SharePointFullPage"],
+  "supportsThemeVariants": true,
+  "supportsFullBleed": true,
+  "preconfiguredEntries": [
+    {
+      "groupId": "5c03119e-3074-46fd-976b-c60198311f70",
+      "group": { "default": "Advanced" },
+      "title": { "default": "Portada de sitio de área" },
+      "description": { "default": "Portada a ancho completo con título, accesos a Documentos y Aplicaciones y un texto de introducción" },
+      "officeFabricIconFontName": "Home",
+      "properties": {
+        "etiqueta": "Intranet STEN",
+        "titulo": "Customer Service Colombia",
+        "subtitulo": "Administración Comercial: documentos y aplicaciones del equipo, en un solo lugar.",
+        "textoBoton": "Ver documentos",
+        "urlBoton": "",
+        "urlDocumentos": "",
+        "urlAplicaciones": "",
+        "introTitulo": "Introducción",
+        "introTexto": "Bienvenido al espacio de trabajo del equipo de Administración Comercial de STEN Colombia.\n\nAquí encontrarás los documentos de consulta del área y las aplicaciones que usamos a diario."
+      }
+    }
+  ]
+}

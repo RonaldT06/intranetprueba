@@ -1,0 +1,58 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/spfx-build/spfx-serve.schema.json",
+  "port": 4321,
+  "https": true,
+  "initialPage": "https://{tenantDomain}/_layouts/workbench.aspx",
+  "serveConfigurations": {
+    "default": {
+      "pageUrl": "https://stensa.sharepoint.com/sites/intranet",
+      "customActions": {
+        "7e209bf1-25e9-4ed3-9442-9eaf97464423": {
+          "location": "ClientSideExtension.ApplicationCustomizer",
+          "properties": {
+            "testMessage": "Test message"
+          }
+        },
+        "746622ec-0f35-4dae-aff1-669cdae4ec2d": {
+          "location": "ClientSideExtension.ApplicationCustomizer",
+          "properties": {}
+        },
+        "a2d995a7-9117-419e-8eaf-911a9dccfdba": {
+          "location": "ClientSideExtension.ApplicationCustomizer",
+          "properties": {}
+        }
+      }
+    },
+    "stenHeader": {
+      "pageUrl": "https://stensa.sharepoint.com/sites/intranet",
+      "customActions": {
+        "7e209bf1-25e9-4ed3-9442-9eaf97464423": {
+          "location": "ClientSideExtension.ApplicationCustomizer",
+          "properties": {
+            "testMessage": "Test message"
+          }
+        }
+      }
+    },
+    "stenFooter": {
+      "pageUrl": "https://stensa.sharepoint.com/sites/intranet",
+      "customActions": {
+        "746622ec-0f35-4dae-aff1-669cdae4ec2d": {
+          "location": "ClientSideExtension.ApplicationCustomizer",
+          "properties": {
+            "testMessage": "Test message"
+          }
+        }
+      }
+    },
+    "stenBuzonSugerencias": {
+      "pageUrl": "https://stensa.sharepoint.com/sites/intranet",
+      "customActions": {
+        "a2d995a7-9117-419e-8eaf-911a9dccfdba": {
+          "location": "ClientSideExtension.ApplicationCustomizer",
+          "properties": {}
+        }
+      }
+    }
+  }
+}

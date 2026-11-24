@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Elements xmlns="http://schemas.microsoft.com/sharepoint/">
+    <CustomAction
+        Title="StenHeader"
+        Location="ClientSideExtension.ApplicationCustomizer"
+        ClientSideComponentId="7e209bf1-25e9-4ed3-9442-9eaf97464423"
+        ClientSideComponentProperties="{&quot;testMessage&quot;:&quot;Test message&quot;}">
+    </CustomAction>
+</Elements>

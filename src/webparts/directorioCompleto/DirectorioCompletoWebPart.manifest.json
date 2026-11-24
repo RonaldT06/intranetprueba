@@ -1,0 +1,25 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/spfx/client-side-web-part-manifest.schema.json",
+  "id": "7a3bc8d5-f530-4b00-8df7-81318e8637a5",
+  "alias": "DirectorioCompletoWebPart",
+  "componentType": "WebPart",
+  "version": "*",
+  "manifestVersion": 2,
+  "requiresCustomScript": false,
+  "supportedHosts": ["SharePointWebPart", "TeamsPersonalApp", "TeamsTab", "SharePointFullPage"],
+  "supportsThemeVariants": true,
+  "preconfiguredEntries": [
+    {
+      "groupId": "5c03119e-3074-46fd-976b-c60198311f70",
+      "group": { "default": "Advanced" },
+      "title": { "default": "Directorio completo" },
+      "description": { "default": "Directorio de personas de la empresa con búsqueda, filtro por departamento, foto y datos de contacto, desde el perfil de Microsoft 365" },
+      "officeFabricIconFontName": "ContactList",
+      "properties": {
+        "titulo": "Directorio",
+        "textoIntro": "Encuentra a cualquier compañero: busca por nombre, cargo o departamento y contáctalo por correo, Teams o teléfono.",
+        "dominios": "stenformwork.com,sten.es,stencolombia.com,sten.mx"
+      }
+    }
+  ]
+}

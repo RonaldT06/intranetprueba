@@ -1,0 +1,26 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/spfx/client-side-web-part-manifest.schema.json",
+  "id": "fc563284-0d54-4b58-bcb0-745f8679357f",
+  "alias": "DocumentosCarpetasWebPart",
+  "componentType": "WebPart",
+  "version": "*",
+  "manifestVersion": 2,
+  "requiresCustomScript": false,
+  "supportedHosts": ["SharePointWebPart", "TeamsPersonalApp", "TeamsTab", "SharePointFullPage"],
+  "supportsThemeVariants": true,
+  "preconfiguredEntries": [
+    {
+      "groupId": "5c03119e-3074-46fd-976b-c60198311f70",
+      "group": { "default": "Advanced" },
+      "title": { "default": "Documentos por carpetas" },
+      "description": { "default": "Navegador de una biblioteca de SharePoint tal como están organizadas sus carpetas, con buscador" },
+      "officeFabricIconFontName": "OpenFolderHorizontal",
+      "properties": {
+        "nombreBiblioteca": "Documentos",
+        "carpetaInicial": "",
+        "titulo": "Documentos",
+        "textoIntro": "Las carpetas y archivos del equipo, tal como están organizados."
+      }
+    }
+  ]
+}

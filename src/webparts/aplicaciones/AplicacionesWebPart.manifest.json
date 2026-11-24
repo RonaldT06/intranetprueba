@@ -1,0 +1,25 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/spfx/client-side-web-part-manifest.schema.json",
+  "id": "97e469eb-8b38-46a9-be28-782a7e4a2c99",
+  "alias": "AplicacionesWebPart",
+  "componentType": "WebPart",
+  "version": "*",
+  "manifestVersion": 2,
+  "requiresCustomScript": false,
+  "supportedHosts": ["SharePointWebPart", "TeamsPersonalApp", "TeamsTab", "SharePointFullPage"],
+  "supportsThemeVariants": true,
+  "preconfiguredEntries": [
+    {
+      "groupId": "5c03119e-3074-46fd-976b-c60198311f70",
+      "group": { "default": "Advanced" },
+      "title": { "default": "Aplicaciones" },
+      "description": { "default": "Aplicaciones de la empresa agrupadas por área, con logo y enlace, alimentadas desde una lista de SharePoint" },
+      "officeFabricIconFontName": "AppIconDefault",
+      "properties": {
+        "nombreLista": "AplicacionesSTEN",
+        "titulo": "Aplicaciones",
+        "textoIntro": "Las herramientas que usa cada área, a un clic."
+      }
+    }
+  ]
+}

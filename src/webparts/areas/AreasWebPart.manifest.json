@@ -1,0 +1,25 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/spfx/client-side-web-part-manifest.schema.json",
+  "id": "5e3f601e-f573-439d-a168-c9ac470984e4",
+  "alias": "AreasWebPart",
+  "componentType": "WebPart",
+  "version": "*",
+  "manifestVersion": 2,
+  "requiresCustomScript": false,
+  "supportedHosts": ["SharePointWebPart", "TeamsPersonalApp", "TeamsTab", "SharePointFullPage"],
+  "supportsThemeVariants": true,
+  "preconfiguredEntries": [
+    {
+      "groupId": "5c03119e-3074-46fd-976b-c60198311f70",
+      "group": { "default": "Advanced" },
+      "title": { "default": "Áreas" },
+      "description": { "default": "Tarjetas con los sitios de cada área de STEN, alimentadas desde la lista Areas" },
+      "officeFabricIconFontName": "CityNext",
+      "properties": {
+        "nombreLista": "Areas",
+        "titulo": "Áreas",
+        "textoIntro": "Cada área tiene su propio sitio con sus documentos, noticias y equipo."
+      }
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "@microsoft/generator-sharepoint": {
+    "useGulp": false,
+    "plusBeta": false,
+    "isCreatingSolution": false,
+    "nodeVersion": "24.20.0",
+    "sdksVersions": {},
+    "version": "1.23.2",
+    "libraryName": "mi-webpart",
+    "libraryId": "20dd2529-4073-4d25-b357-8725c3c37dd6",
+    "environment": "spo",
+    "packageManager": "npm",
+    "solutionName": "mi-webpart",
+    "solutionShortDescription": "mi-webpart description",
+    "skipFeatureDeployment": true,
+    "isDomainIsolated": false,
+    "componentType": "extension",
+    "extensionType": "ApplicationCustomizer"
+  }
+}

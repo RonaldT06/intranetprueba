@@ -1,0 +1,31 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/spfx/client-side-web-part-manifest.schema.json",
+  "id": "5d9a2f41-7c3b-4e86-b1a0-3f6e8c2d9b74",
+  "alias": "EquipoAreaWebPart",
+  "componentType": "WebPart",
+  "version": "*",
+  "manifestVersion": 2,
+  "requiresCustomScript": false,
+  "supportedHosts": ["SharePointWebPart", "TeamsPersonalApp", "TeamsTab", "SharePointFullPage"],
+  "supportsThemeVariants": true,
+  "preconfiguredEntries": [
+    {
+      "groupId": "5c03119e-3074-46fd-976b-c60198311f70",
+      "group": { "default": "Advanced" },
+      "title": { "default": "Equipo del área" },
+      "description": { "default": "Equipo de un área sacado del AD de Microsoft 365: organigrama desde el jefe raíz y tarjetas con bandera, buscador y filtro por país" },
+      "officeFabricIconFontName": "Group",
+      "properties": {
+        "titulo": "Equipo",
+        "intro": "Las personas del área, cómo contactarlas y cómo está organizado el equipo.",
+        "jefeRaiz": "",
+        "departamentos": "",
+        "arbolEnPersonas": true,
+        "dominios": "stenformwork.com,sten.es,stencolombia.com,sten.mx",
+        "urlOrganigrama": "",
+        "ancla": "equipo",
+        "vistaInicial": "organigrama"
+      }
+    }
+  ]
+}

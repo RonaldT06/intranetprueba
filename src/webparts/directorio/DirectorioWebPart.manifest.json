@@ -1,0 +1,24 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/spfx/client-side-web-part-manifest.schema.json",
+  "id": "e77ba47f-c192-4974-9440-9f17c3731d4d",
+  "alias": "DirectorioWebPart",
+  "componentType": "WebPart",
+
+  "version": "*",
+  "manifestVersion": 2,
+
+  "requiresCustomScript": false,
+  "supportedHosts": ["SharePointWebPart", "TeamsPersonalApp", "TeamsTab", "SharePointFullPage"],
+  "supportsThemeVariants": true,
+
+  "preconfiguredEntries": [{
+    "groupId": "5c03119e-3074-46fd-976b-c60198311f70",
+    "group": { "default": "Advanced" },
+    "title": { "default": "Directorio (buscador rápido)" },
+    "description": { "default": "Buscador de personas por nombre, con cargo, departamento y email, usando el perfil de usuario de SharePoint" },
+    "officeFabricIconFontName": "Search",
+    "properties": {
+      "urlPaginaDirectorio": "/sites/Intranet/SitePages/Directorio.aspx"
+    }
+  }]
+}

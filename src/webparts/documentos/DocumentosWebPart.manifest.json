@@ -1,0 +1,25 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/spfx/client-side-web-part-manifest.schema.json",
+  "id": "c1b7a3d2-6f4e-4a58-9d1c-2e8b5a7f90d3",
+  "alias": "DocumentosWebPart",
+  "componentType": "WebPart",
+  "version": "*",
+  "manifestVersion": 2,
+  "requiresCustomScript": false,
+  "supportedHosts": ["SharePointWebPart", "TeamsPersonalApp", "TeamsTab", "SharePointFullPage"],
+  "supportsThemeVariants": true,
+  "preconfiguredEntries": [
+    {
+      "groupId": "5c03119e-3074-46fd-976b-c60198311f70",
+      "group": { "default": "Advanced" },
+      "title": { "default": "Documentos" },
+      "description": { "default": "Centro de documentos corporativos por categoría, con buscador, alimentado desde una biblioteca de SharePoint" },
+      "officeFabricIconFontName": "DocumentSet",
+      "properties": {
+        "nombreLista": "Documentos",
+        "titulo": "Documentos",
+        "textoIntro": "Políticas, procedimientos, formatos y manuales de toda la empresa. Los documentos propios de cada área están en su sitio."
+      }
+    }
+  ]
+}

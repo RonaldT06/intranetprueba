@@ -1,0 +1,24 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/spfx/client-side-web-part-manifest.schema.json",
+  "id": "8232c8b0-93bd-4961-a439-d851398e91f7",
+  "alias": "OrganigramaWebPart",
+  "componentType": "WebPart",
+  "version": "*",
+  "manifestVersion": 2,
+  "requiresCustomScript": false,
+  "supportedHosts": ["SharePointWebPart", "TeamsPersonalApp", "TeamsTab", "SharePointFullPage"],
+  "supportsThemeVariants": true,
+  "preconfiguredEntries": [
+    {
+      "groupId": "5c03119e-3074-46fd-976b-c60198311f70",
+      "group": { "default": "Advanced" },
+      "title": { "default": "Organigrama" },
+      "description": { "default": "Organigrama de la empresa: árbol de jefes y equipos construido con el campo Administrador de Microsoft 365 / AD" },
+      "officeFabricIconFontName": "Org",
+      "properties": {
+        "titulo": "Organigrama",
+        "textoIntro": "Conoce cómo está organizado el equipo de STEN: quién es el jefe de cada persona y quién forma parte de su equipo. Haz clic en una persona para ver su equipo."
+      }
+    }
+  ]
+}

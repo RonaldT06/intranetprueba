@@ -1,0 +1,36 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/spfx/client-side-web-part-manifest.schema.json",
+  "id": "a79aee99-9724-4681-8467-fadd396492f1",
+  "alias": "HeroInicioWebPart",
+  "componentType": "WebPart",
+
+  // The "*" signifies that the version should be taken from the package.json
+  "version": "*",
+  "manifestVersion": 2,
+
+  // If true, the component can only be installed on sites where Custom Script is allowed.
+  // Components that allow authors to embed arbitrary script code should set this to true.
+  // https://support.office.com/en-us/article/Turn-scripting-capabilities-on-or-off-1f2c515f-5d7e-448a-9fd7-835da935584f
+  "requiresCustomScript": false,
+  "supportedHosts": ["SharePointWebPart", "TeamsPersonalApp", "TeamsTab", "SharePointFullPage"],
+  "supportsThemeVariants": true,
+
+  "preconfiguredEntries": [{
+    "groupId": "5c03119e-3074-46fd-976b-c60198311f70", // Advanced
+    "group": { "default": "Advanced" },
+    "title": { "default": "Hero Bienvenida (mensaje + video + noticias)" },
+    "description": { "default": "Bloque de bienvenida con mensaje del CEO, video de YouTube y noticias destacadas" },
+    "officeFabricIconFontName": "Video",
+    "properties": {
+      "etiquetaVideo": "Un mensaje del CEO",
+      "mensaje": "No estaríamos donde estamos hoy sin cada uno de ustedes. ¡Gracias por hacernos exitosos!",
+      "textoBoton": "Conocer más",
+      "urlBoton": "",
+      "videoUrl": "",
+      "nombreLista": "Noticias",
+      "cantidad": "3",
+      "urlPaginaNoticias": "/sites/Intranet/SitePages/Noticias.aspx",
+      "columnaImagen": ""
+    }
+  }]
+}

@@ -1,0 +1,29 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/spfx/client-side-web-part-manifest.schema.json",
+  "id": "540f557d-acf4-4fea-b6bd-f62e55709e3f",
+  "alias": "AccesosRapidosWebPart",
+  "componentType": "WebPart",
+
+  "version": "*",
+  "manifestVersion": 2,
+
+  "requiresCustomScript": false,
+  "supportedHosts": ["SharePointWebPart", "TeamsPersonalApp", "TeamsTab", "SharePointFullPage"],
+  "supportsThemeVariants": true,
+
+  "preconfiguredEntries": [{
+    "groupId": "5c03119e-3074-46fd-976b-c60198311f70",
+    "group": { "default": "Advanced" },
+    "title": { "default": "Accesos rápidos" },
+    "description": { "default": "Tarjetas grandes con ícono para llegar rápido a Noticias, Áreas, Documentos, Aplicaciones, Soporte TI y Directorio" },
+    "officeFabricIconFontName": "GridViewMedium",
+    "properties": {
+      "urlNoticias": "/sites/Intranet/SitePages/Noticias.aspx",
+      "urlAreas": "/sites/Intranet/SitePages/Areas.aspx",
+      "urlDocumentos": "/sites/Intranet/SitePages/Documentos.aspx",
+      "urlAplicaciones": "/sites/Intranet/SitePages/Aplicaciones.aspx",
+      "urlSoporteTI": "/sites/Intranet/SitePages/SoporteTI.aspx",
+      "urlDirectorio": "/sites/Intranet/SitePages/Directorio.aspx"
+    }
+  }]
+}

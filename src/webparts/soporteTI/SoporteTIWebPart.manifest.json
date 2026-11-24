@@ -1,0 +1,30 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/spfx/client-side-web-part-manifest.schema.json",
+  "id": "f3a0cbd3-a957-4493-a048-6dd63790f26d",
+  "alias": "SoporteTIWebPart",
+  "componentType": "WebPart",
+  "version": "*",
+  "manifestVersion": 2,
+  "requiresCustomScript": false,
+  "supportedHosts": ["SharePointWebPart", "TeamsPersonalApp", "TeamsTab", "SharePointFullPage"],
+  "supportsThemeVariants": true,
+  "preconfiguredEntries": [
+    {
+      "groupId": "5c03119e-3074-46fd-976b-c60198311f70",
+      "group": { "default": "Advanced" },
+      "title": { "default": "Soporte TI" },
+      "description": { "default": "Crear incidencias por correo, contacto del departamento de TI y preguntas frecuentes alimentadas desde una lista de SharePoint" },
+      "officeFabricIconFontName": "Headset",
+      "properties": {
+        "titulo": "Soporte TI",
+        "textoIntro": "¿Tienes un problema con tu equipo, tu cuenta o una aplicación? Crea una incidencia en un clic o consulta las preguntas frecuentes.",
+        "correoIncidencias": "incidencias.informatica@sten.es",
+        "asuntoIncidencia": "Incidencia: ",
+        "telefono": "",
+        "horario": "",
+        "nombreLista": "PreguntasTI",
+        "urlDocumentos": "/sites/Intranet/SitePages/Documentos.aspx"
+      }
+    }
+  ]
+}

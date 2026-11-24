@@ -1,0 +1,205 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/spfx-build/config.2.0.schema.json",
+  "version": "2.0",
+  "bundles": {
+    "hello-world-web-part": {
+      "components": [
+        {
+          "entrypoint": "./lib/webparts/helloWorld/HelloWorldWebPart.js",
+          "manifest": "./src/webparts/helloWorld/HelloWorldWebPart.manifest.json"
+        }
+      ]
+    },
+    "sten-header-application-customizer": {
+      "components": [
+        {
+          "entrypoint": "./lib/extensions/stenHeader/StenHeaderApplicationCustomizer.js",
+          "manifest": "./src/extensions/stenHeader/StenHeaderApplicationCustomizer.manifest.json"
+        }
+      ]
+    },
+    "bienvenida-web-part": {
+      "components": [
+        {
+          "entrypoint": "./lib/webparts/bienvenida/BienvenidaWebPart.js",
+          "manifest": "./src/webparts/bienvenida/BienvenidaWebPart.manifest.json"
+        }
+      ]
+    },
+    "noticias-web-part": {
+      "components": [
+        {
+          "entrypoint": "./lib/webparts/noticias/NoticiasWebPart.js",
+          "manifest": "./src/webparts/noticias/NoticiasWebPart.manifest.json"
+        }
+      ]
+    },
+    "zonas-horarias-web-part": {
+      "components": [
+        {
+          "entrypoint": "./lib/webparts/zonasHorarias/ZonasHorariasWebPart.js",
+          "manifest": "./src/webparts/zonasHorarias/ZonasHorariasWebPart.manifest.json"
+        }
+      ]
+    },
+    "mapa-global-web-part": {
+      "components": [
+        {
+          "entrypoint": "./lib/webparts/mapaGlobal/MapaGlobalWebPart.js",
+          "manifest": "./src/webparts/mapaGlobal/MapaGlobalWebPart.manifest.json"
+        }
+      ]
+    },
+    "sten-footer-application-customizer": {
+      "components": [
+        {
+          "entrypoint": "./lib/extensions/stenFooter/StenFooterApplicationCustomizer.js",
+          "manifest": "./src/extensions/stenFooter/StenFooterApplicationCustomizer.manifest.json"
+        }
+      ]
+    },
+    "hero-inicio-web-part": {
+      "components": [
+        {
+          "entrypoint": "./lib/webparts/heroInicio/HeroInicioWebPart.js",
+          "manifest": "./src/webparts/heroInicio/HeroInicioWebPart.manifest.json"
+        }
+      ]
+    },
+    "accesos-rapidos-web-part": {
+      "components": [
+        {
+          "entrypoint": "./lib/webparts/accesosRapidos/AccesosRapidosWebPart.js",
+          "manifest": "./src/webparts/accesosRapidos/AccesosRapidosWebPart.manifest.json"
+        }
+      ]
+    },
+    "directorio-web-part": {
+      "components": [
+        {
+          "entrypoint": "./lib/webparts/directorio/DirectorioWebPart.js",
+          "manifest": "./src/webparts/directorio/DirectorioWebPart.manifest.json"
+        }
+      ]
+    },
+    "avisos-urgentes-web-part": {
+      "components": [
+        {
+          "entrypoint": "./lib/webparts/avisosUrgentes/AvisosUrgentesWebPart.js",
+          "manifest": "./src/webparts/avisosUrgentes/AvisosUrgentesWebPart.manifest.json"
+        }
+      ]
+    },
+    "sten-buzon-sugerencias-application-customizer": {
+      "components": [
+        {
+          "entrypoint": "./lib/extensions/stenBuzonSugerencias/StenBuzonSugerenciasApplicationCustomizer.js",
+          "manifest": "./src/extensions/stenBuzonSugerencias/StenBuzonSugerenciasApplicationCustomizer.manifest.json"
+        }
+      ]
+    },
+    "noticia-detalle-web-part": {
+      "components": [
+        {
+          "entrypoint": "./lib/webparts/noticiaDetalle/NoticiaDetalleWebPart.js",
+          "manifest": "./src/webparts/noticiaDetalle/NoticiaDetalleWebPart.manifest.json"
+        }
+      ]
+    },
+    "areas-web-part": {
+      "components": [
+        {
+          "entrypoint": "./lib/webparts/areas/AreasWebPart.js",
+          "manifest": "./src/webparts/areas/AreasWebPart.manifest.json"
+        }
+      ]
+    },
+    "documentos-web-part": {
+      "components": [
+        {
+          "entrypoint": "./lib/webparts/documentos/DocumentosWebPart.js",
+          "manifest": "./src/webparts/documentos/DocumentosWebPart.manifest.json"
+        }
+      ]
+    },
+    "aplicaciones-web-part": {
+      "components": [
+        {
+          "entrypoint": "./lib/webparts/aplicaciones/AplicacionesWebPart.js",
+          "manifest": "./src/webparts/aplicaciones/AplicacionesWebPart.manifest.json"
+        }
+      ]
+    },
+    "portada-area-web-part": {
+      "components": [
+        {
+          "entrypoint": "./lib/webparts/portadaArea/PortadaAreaWebPart.js",
+          "manifest": "./src/webparts/portadaArea/PortadaAreaWebPart.manifest.json"
+        }
+      ]
+    },
+    "documentos-carpetas-web-part": {
+      "components": [
+        {
+          "entrypoint": "./lib/webparts/documentosCarpetas/DocumentosCarpetasWebPart.js",
+          "manifest": "./src/webparts/documentosCarpetas/DocumentosCarpetasWebPart.manifest.json"
+        }
+      ]
+    },
+    "soporte-ti-web-part": {
+      "components": [
+        {
+          "entrypoint": "./lib/webparts/soporteTI/SoporteTIWebPart.js",
+          "manifest": "./src/webparts/soporteTI/SoporteTIWebPart.manifest.json"
+        }
+      ]
+    },
+    "directorio-completo-web-part": {
+      "components": [
+        {
+          "entrypoint": "./lib/webparts/directorioCompleto/DirectorioCompletoWebPart.js",
+          "manifest": "./src/webparts/directorioCompleto/DirectorioCompletoWebPart.manifest.json"
+        }
+      ]
+    },
+    "organigrama-web-part": {
+      "components": [
+        {
+          "entrypoint": "./lib/webparts/organigrama/OrganigramaWebPart.js",
+          "manifest": "./src/webparts/organigrama/OrganigramaWebPart.manifest.json"
+        }
+      ]
+    },
+    "equipo-area-web-part": {
+      "components": [
+        {
+          "entrypoint": "./lib/webparts/equipoArea/EquipoAreaWebPart.js",
+          "manifest": "./src/webparts/equipoArea/EquipoAreaWebPart.manifest.json"
+        }
+      ]
+    },
+    "informacion-area-web-part": {
+      "components": [
+        {
+          "entrypoint": "./lib/webparts/informacionArea/InformacionAreaWebPart.js",
+          "manifest": "./src/webparts/informacionArea/InformacionAreaWebPart.manifest.json"
+        }
+      ]
+    }
+  },
+  "externals": {},
+  "localizedResources": {
+    "HelloWorldWebPartStrings": "lib/webparts/helloWorld/loc/{locale}.js",
+    "StenHeaderApplicationCustomizerStrings": "lib/extensions/stenHeader/loc/{locale}.js",
+    "BienvenidaWebPartStrings": "lib/webparts/bienvenida/loc/{locale}.js",
+    "NoticiasWebPartStrings": "lib/webparts/noticias/loc/{locale}.js",
+    "ZonasHorariasWebPartStrings": "lib/webparts/zonasHorarias/loc/{locale}.js",
+    "MapaGlobalWebPartStrings": "lib/webparts/mapaGlobal/loc/{locale}.js",
+    "StenFooterApplicationCustomizerStrings": "lib/extensions/stenFooter/loc/{locale}.js",
+    "HeroInicioWebPartStrings": "lib/webparts/heroInicio/loc/{locale}.js",
+    "AccesosRapidosWebPartStrings": "lib/webparts/accesosRapidos/loc/{locale}.js",
+    "DirectorioWebPartStrings": "lib/webparts/directorio/loc/{locale}.js",
+    "AvisosUrgentesWebPartStrings": "lib/webparts/avisosUrgentes/loc/{locale}.js",
+    "StenBuzonSugerenciasApplicationCustomizerStrings": "lib/extensions/stenBuzonSugerencias/loc/{locale}.js"
+  }
+}
