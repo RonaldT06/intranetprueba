@@ -1,0 +1,5 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Problema de seguridad
+    url: https://github.com/STEN-Formwork-Systems/STENIntranet/blob/main/SECURITY.md
+    about: No abras un issue para vulnerabilidades; sigue SECURITY.md.

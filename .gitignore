@@ -45,3 +45,21 @@ build_done*.txt
 *.bak.js
 *.bak.py
 .claude/
+
+# Secretos y credenciales: nunca van al repositorio (ver SECURITY.md)
+.env
+.env.*
+!.env.example
+*.pfx
+*.pem
+*.key
+*.cer
+*.crt
+*.p12
+*.publishsettings
+config/deploy-azure-storage.local.json
+
+# Editores y sistema
+Thumbs.db
+*.swp
+.idea/

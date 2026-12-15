@@ -1,0 +1,21 @@
+name: Idea o mejora
+description: Algo nuevo o un cambio para la Intranet
+labels: [mejora]
+body:
+  - type: textarea
+    id: que
+    attributes:
+      label: ¿Qué te gustaría?
+    validations:
+      required: true
+  - type: textarea
+    id: porque
+    attributes:
+      label: ¿Para qué? ¿Quién lo usaría?
+    validations:
+      required: true
+  - type: input
+    id: seccion
+    attributes:
+      label: Sección
+      placeholder: Inicio, Noticias, Áreas, Documentos, Aplicaciones, Soporte TI, Directorio…

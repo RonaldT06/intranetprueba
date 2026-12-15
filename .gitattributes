@@ -1,0 +1,21 @@
+# Saltos de línea: el repositorio guarda LF; cada equipo los convierte al suyo.
+* text=auto eol=lf
+
+# Archivos de Windows que necesitan CRLF
+*.ps1 text eol=crlf
+*.cmd text eol=crlf
+*.bat text eol=crlf
+
+# Binarios: no tocar
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.ico binary
+*.pdf binary
+*.sppkg binary
+*.woff binary
+*.woff2 binary
+
+# El lockfile no se revisa línea a línea en los diffs
+package-lock.json -diff linguist-generated=true

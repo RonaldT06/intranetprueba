@@ -1,0 +1,11 @@
+# Mantiene al día las acciones de GitHub Actions.
+# Las dependencias de npm NO se actualizan solas: SPFx exige que todos los
+# paquetes @microsoft/* suban juntos a la misma versión (se hace a mano).
+# Las alertas de seguridad de npm se reciben igualmente si están activadas
+# en Settings → Code security.
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly

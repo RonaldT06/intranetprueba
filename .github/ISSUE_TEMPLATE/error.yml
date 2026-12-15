@@ -1,0 +1,37 @@
+name: Algo no funciona
+description: Un error en la Intranet (una página, un webpart, un script…)
+labels: [error]
+body:
+  - type: input
+    id: donde
+    attributes:
+      label: ¿Dónde?
+      description: Dirección de la página o nombre del script.
+      placeholder: https://stensa.sharepoint.com/sites/Intranet/SitePages/…
+    validations:
+      required: true
+  - type: textarea
+    id: que
+    attributes:
+      label: ¿Qué pasa?
+      description: Qué esperabas ver y qué ves en su lugar.
+    validations:
+      required: true
+  - type: textarea
+    id: pasos
+    attributes:
+      label: Pasos para reproducirlo
+      placeholder: |
+        1. Abrir…
+        2. Pulsar…
+  - type: input
+    id: version
+    attributes:
+      label: Versión del paquete
+      description: La que está implementada en el catálogo (si la sabes).
+      placeholder: 1.0.0.48
+  - type: textarea
+    id: capturas
+    attributes:
+      label: Capturas o mensaje de la consola (F12)
+      description: Borra cualquier dato personal antes de pegarlo.

@@ -142,7 +142,7 @@ Los que siguen sin marcar quedan como opciones para ir sumando de a una, según 
 - `AccesosRapidosWebPart` → 6 tarjetas grandes con **foto de fondo** (recortes de las dos fotos de obra, `assets/tile-*.jpg`), montadas sobre el borde inferior de la portada con un margen negativo (`.acc { margin-top: -100px }`; en móvil -50px). Cada foto se puede cambiar pegando una URL en las propiedades `imgNoticias`, `imgAreas`, `imgDocumentos`, `imgAplicaciones`, `imgSoporteTI`, `imgDirectorio` (por ejemplo una imagen subida a "Activos del sitio"). Ya no tiene el título "Accesos rápidos" (propiedad `titulo` opcional).
 - Fondo gris: `StenHeaderApplicationCustomizer` inyecta `.CanvasZone { background-color: #F7F7F8 !important; }` junto con el CSS que oculta el encabezado nativo.
 - Resto de webparts (Noticias, detalle de noticia, Avisos urgentes, mensaje del CEO/video, Mapa global, buscador rápido de Directorio, Áreas, Documentos, Aplicaciones, Soporte TI, Directorio): tarjetas a 20px, bordes quitados, botones en píldora, títulos de 34–40px en negrita sin la barra roja lateral, introducciones de 18px, buscadores con radio de 14px. El mensaje del CEO/video/noticias pasó de una sola franja a **tres tarjetas separadas**. El mapa quedó dentro de una tarjeta blanca.
-- Se aplicó con un script de una sola vez (`scripts/restyle.py`; **no volver a ejecutarlo**, ya está aplicado) más ajustes manuales.
+- Se aplicó con un script de una sola vez (`scripts/restyle.py`, ya aplicado y retirado del repositorio; queda en el historial de git) más ajustes manuales.
 
 **Para cambiar el estilo después:** los valores clave (radio 20px, rojo `#DA1F26`, fondo `#F7F7F8`) están repetidos en el CSS de cada webpart (no hay hoja de estilos común, porque cada webpart es independiente).
 
