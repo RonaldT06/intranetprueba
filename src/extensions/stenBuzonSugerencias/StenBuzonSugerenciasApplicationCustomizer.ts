@@ -1,6 +1,7 @@
 import { override } from '@microsoft/decorators';
 import { BaseApplicationCustomizer } from '@microsoft/sp-application-base';
 import { SPHttpClient, SPHttpClientResponse } from '@microsoft/sp-http';
+import { FUNCIONES } from '../../common/funciones';
 
 export interface IStenBuzonSugerenciasApplicationCustomizerProperties {}
 
@@ -15,6 +16,7 @@ export default class StenBuzonSugerenciasApplicationCustomizer
 
   @override
   public onInit(): Promise<void> {
+    if (!FUNCIONES.buzonSugerencias) { return Promise.resolve(); }
     this._inyectarWidget();
     return Promise.resolve();
   }

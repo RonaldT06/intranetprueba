@@ -1,10 +1,11 @@
 # Pendientes e ideas abiertas
 
-Estado a noviembre de 2026 (paquete 1.0.0.43).
+Estado a diciembre de 2026 (paquete 1.0.0.48).
 
 ## Por desplegar / verificar
 
-- **Paquete 1.0.0.43** (incluye la 1.0.0.42): compilar, subir a los catálogos del Intranet y del tenant, **Implementar**, Ctrl+F5. Con ello:
+- **Paquete 1.0.0.48** (incluye la 1.0.0.42 a la 1.0.0.47; la .48 agrega la barra «Mis favoritas» del encabezado, sección 54): compilar, subir a los catálogos, **Implementar**, Ctrl+F5. La 1.0.0.46 y 1.0.0.47 ocultan el Organigrama y el buzón de sugerencias (sección 53).
+- Detalle de lo que trae 1.0.0.43 (incluye la 1.0.0.42): compilar, subir a los catálogos del Intranet y del tenant, **Implementar**, Ctrl+F5. Con ello:
   - el clic en una noticia abre `Noticia.aspx?n=<Id>` con el contenido real (ver sección 51);
   - el Directorio completo y el Equipo de los sitios de área muestran el **celular**, y el teléfono del trabajo solo si no hay celular (sección 52).
 - Volver a pegar `scripts/provision-area-comercial.js` (ya con la corrección de UPN) para agregar al director comercial como miembro del sitio Comercial; comprobar que el resultado termina en LISTO.
@@ -12,6 +13,8 @@ Estado a noviembre de 2026 (paquete 1.0.0.43).
 
 ## Mejoras propuestas, aún no hechas
 
+- **Favoritas entre dispositivos:** hoy viven en el navegador de cada persona (sección 54). Para que sigan a la persona al celular o a otro computador habría que guardarlas en una lista de SharePoint por usuario.
+- **Volver a habilitar el Organigrama y el buzón de sugerencias:** poner `organigrama` y `buzonSugerencias` en `true` en `src/common/funciones.ts` y desplegar (sección 53).
 - **Noticias para Marketing:** cambiar la columna `Imagen` a la nativa (miniatura con carga directa de foto), añadir columna `Enlace` y una fecha de publicación (publicación programada).
 - Mismo cambio de teléfono/UPN en el buscador del Inicio (fotos con la clave correcta para cuentas con correo distinto del UPN).
 - Banderas de país en las tarjetas del Inicio y en el Organigrama; filtro por país en el Directorio completo.

@@ -8,13 +8,7 @@ import { SPHttpClient, SPHttpClientResponse } from '@microsoft/sp-http';
 import { anchoCompleto, IAnchoCompleto } from '../../common/anchoCompleto';
 import { esc } from '../../common/noticiasUtil';
 
-import logoOutlook from './assets/outlook.png';
-import logoTeams from './assets/teams.png';
-import logoOneDrive from './assets/onedrive.png';
-import logoSic4 from './assets/sic4.png';
-import logoZoho from './assets/zoho.png';
-import logoTickets from './assets/tickets.png';
-import logoDocuware from './assets/docuware.png';
+import { IFavorita, leerFavoritas, esFavorita, alternarFavorita, migrarFavoritasViejas, logoIncluidoDe } from '../../common/appsFavoritas';
 
 export interface IAplicacionesWebPartProps {
   nombreLista: string;
@@ -36,18 +30,6 @@ interface IAplicacion {
 const SIN_GRUPO = 'Otras aplicaciones';
 const FAVORITAS = '__fav';
 
-// Logos que ya vienen dentro del paquete: se usan automáticamente si el nombre de la aplicación contiene la palabra clave
-// y la fila no tiene su propio logo. Para una aplicación nueva basta poner su logo en la columna Logo de la lista.
-const LOGOS_INCLUIDOS: Array<{ clave: string; logo: string }> = [
-  { clave: 'sic4', logo: logoSic4 },
-  { clave: 'zoho', logo: logoZoho },
-  { clave: 'docuware', logo: logoDocuware },
-  { clave: 'incidencias', logo: logoTickets },
-  { clave: 'outlook', logo: logoOutlook },
-  { clave: 'teams', logo: logoTeams },
-  { clave: 'onedrive', logo: logoOneDrive }
-];
-
 const ESTRELLA = '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M12 2.6l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4 6.1 20.6l1.2-6.5L2.5 9.5l6.6-.9z" stroke-linejoin="round"/></svg>';
 
 export default class AplicacionesWebPart extends BaseClientSideWebPart<IAplicacionesWebPartProps> {
@@ -61,7 +43,7 @@ export default class AplicacionesWebPart extends BaseClientSideWebPart<IAplicaci
   private _grupos: string[] = [];
   private _consulta = '';
   private _grupoSel = '';
-  private _favoritas: number[] = [];
+  private _favs: IFavorita[] = [];
   private _ancho: IAnchoCompleto | undefined;
   private _teclas: ((e: KeyboardEvent) => void) | undefined;
   private _clicOk = false;
@@ -79,18 +61,18 @@ export default class AplicacionesWebPart extends BaseClientSideWebPart<IAplicaci
     return (/^https?:\/\//i.test(url) || (url.charAt(0) === '/' && url.charAt(1) !== '/')) ? url : '';
   }
 
-  private _logoDe(app: IAplicacion): string {
+  // Logo de la columna Logo de la fila (con el arreglo de los vínculos para compartir de SharePoint)
+  private _logoPropio(app: IAplicacion): string {
     let propio = this._urlDe(app.Logo);
     // Vínculo para compartir de SharePoint (…/:i:/s/Sitio/Token): abre una página, no la imagen; con download=1 devuelve el archivo.
     if (propio && /^https?:\/\/[^/]+\/:[a-z]:\//i.test(propio) && !/[?&]download=1/i.test(propio)) {
       propio += (propio.indexOf('?') >= 0 ? '&' : '?') + 'download=1';
     }
-    if (propio) { return propio; }
-    const n = this._norm(app.Title);
-    for (let i = 0; i < LOGOS_INCLUIDOS.length; i++) {
-      if (n.indexOf(LOGOS_INCLUIDOS[i].clave) !== -1) { return LOGOS_INCLUIDOS[i].logo; }
-    }
-    return '';
+    return propio;
+  }
+
+  private _logoDe(app: IAplicacion): string {
+    return this._logoPropio(app) || logoIncluidoDe(app.Title);
   }
 
   private _hostDe(url: string): string {
@@ -98,31 +80,27 @@ export default class AplicacionesWebPart extends BaseClientSideWebPart<IAplicaci
     return m ? m[1].replace(/^www\./i, '') : '';
   }
 
-  // ---------- favoritas (por persona, en este navegador) ----------
-  private _claveFav(): string {
-    let usuario = '';
-    try { usuario = this.context.pageContext.user.loginName || ''; } catch (e) { usuario = ''; }
-    return 'sten-apps-fav:' + usuario.toLowerCase();
+  // ---------- favoritas (por persona, en este navegador; las comparte la barra «Mis favoritas» del encabezado) ----------
+  private _usuario(): string {
+    try { return this.context.pageContext.user.loginName || ''; } catch (e) { return ''; }
   }
 
-  private _leerFavoritas(): void {
-    try {
-      const v = JSON.parse(window.localStorage.getItem(this._claveFav()) || '[]') as unknown;
-      this._favoritas = Array.isArray(v) ? (v as unknown[]).filter(x => typeof x === 'number') as number[] : [];
-    } catch (e) { this._favoritas = []; }
+  private _leerFavoritas(): void { this._favs = leerFavoritas(this._usuario()); }
+
+  private _esFav(a: IAplicacion): boolean {
+    const url = this._urlDe(a.Enlace);
+    return !!url && esFavorita(this._favs, url);
   }
 
-  private _guardarFavoritas(): void {
-    try { window.localStorage.setItem(this._claveFav(), JSON.stringify(this._favoritas)); } catch (e) { /* sin almacenamiento: no pasa nada */ }
-  }
-
-  private _esFav(id: number): boolean { return this._favoritas.indexOf(id) !== -1; }
+  // ¿alguna de las favoritas está en la lista de este sitio?
+  private _hayFavs(): boolean { return this._apps.some(a => this._esFav(a)); }
 
   private _alternarFav(id: number): void {
-    const i = this._favoritas.indexOf(id);
-    if (i === -1) { this._favoritas.push(id); } else { this._favoritas.splice(i, 1); }
-    this._guardarFavoritas();
-    if (this._grupoSel === FAVORITAS && !this._favoritas.length) { this._grupoSel = ''; }
+    const a = this._apps.filter(x => x.Id === id)[0];
+    const url = a ? this._urlDe(a.Enlace) : '';
+    if (!a || !url) { return; }
+    this._favs = alternarFavorita(this._usuario(), { t: a.Title, u: url, l: this._logoPropio(a) || undefined });
+    if (this._grupoSel === FAVORITAS && !this._hayFavs()) { this._grupoSel = ''; }
     this._pintar();
   }
 
@@ -290,6 +268,11 @@ export default class AplicacionesWebPart extends BaseClientSideWebPart<IAplicaci
       this._fetchGrupos()
     ]).then(([apps, grupos]) => {
       this._apps = apps;
+      // Las favoritas de la versión anterior eran números de fila de la lista del Intranet: se convierten una sola vez.
+      if ((this.context.pageContext.web.serverRelativeUrl || '').replace(/\/$/, '').toLowerCase() === '/sites/intranet') {
+        migrarFavoritasViejas(this._usuario(), apps.map(a => ({ id: a.Id, t: a.Title, u: this._urlDe(a.Enlace), l: this._logoPropio(a) || undefined })));
+        this._leerFavoritas();
+      }
       const extra: string[] = [];
       apps.forEach(a => {
         const g = a.Grupo || SIN_GRUPO;
@@ -309,7 +292,7 @@ export default class AplicacionesWebPart extends BaseClientSideWebPart<IAplicaci
     const logo = this._logoDe(a);
     const inicial = (a.Title || '?').trim().charAt(0).toUpperCase();
     const host = url && url.charAt(0) !== '/' ? this._hostDe(url) : '';
-    const fav = this._esFav(a.Id);
+    const fav = this._esFav(a);
     const cuerpo = `
       <span class="app-logo">${logo ? `<img src="${esc(logo)}" alt="" />` : `<span>${esc(inicial)}</span>`}</span>
       <span class="app-texto">
@@ -321,7 +304,7 @@ export default class AplicacionesWebPart extends BaseClientSideWebPart<IAplicaci
     const tarjeta = url
       ? `<a class="app-card" href="${esc(url)}" target="_blank" rel="noopener noreferrer">${cuerpo}</a>`
       : `<div class="app-card" style="opacity:.6">${cuerpo}</div>`;
-    return `<div class="app-wrap">${tarjeta}<button type="button" class="app-fav${fav ? ' on' : ''}" data-fav="${a.Id}" aria-pressed="${fav}" aria-label="${fav ? 'Quitar de favoritas' : 'Marcar como favorita'}: ${esc(a.Title)}" title="${fav ? 'Quitar de favoritas' : 'Marcar como favorita'}">${ESTRELLA}</button></div>`;
+    return `<div class="app-wrap">${tarjeta}${!url ? '' : `<button type="button" class="app-fav${fav ? ' on' : ''}" data-fav="${a.Id}" aria-pressed="${fav}" aria-label="${fav ? 'Quitar de favoritas' : 'Marcar como favorita'}: ${esc(a.Title)}" title="${fav ? 'Quitar de favoritas' : 'Marcar como favorita'}">${ESTRELLA}</button>`}</div>`;
   }
 
   private _orden(a: IAplicacion, b: IAplicacion): number {
@@ -333,13 +316,13 @@ export default class AplicacionesWebPart extends BaseClientSideWebPart<IAplicaci
   private _pintarChips(filtradas: IAplicacion[]): void {
     const caja = this.domElement.querySelector('#apps-chips') as HTMLElement | null;
     if (!caja) { return; }
-    if (this._grupos.length < 2 && !this._favoritas.length) { caja.innerHTML = ''; return; }
+    if (this._grupos.length < 2 && !this._hayFavs()) { caja.innerHTML = ''; return; }
     const cuenta = (g: string): number => filtradas.filter(a => (a.Grupo || SIN_GRUPO) === g).length;
     const chip = (valor: string, texto: string, n: number, estrella: boolean): string =>
       `<button type="button" class="apps-chip${this._grupoSel === valor ? ' activo' : ''}" data-grupo="${esc(valor)}" aria-pressed="${this._grupoSel === valor}">${estrella ? `<svg class="est" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4 6.1 20.6l1.2-6.5L2.5 9.5l6.6-.9z" stroke-linejoin="round"/></svg>` : ''}${esc(texto)}<span class="n">${n}</span></button>`;
-    const favN = filtradas.filter(a => this._esFav(a.Id)).length;
+    const favN = filtradas.filter(a => this._esFav(a)).length;
     const partes: string[] = [chip('', 'Todas', filtradas.length, false)];
-    if (this._favoritas.length) { partes.push(chip(FAVORITAS, 'Mis favoritas', favN, true)); }
+    if (this._hayFavs()) { partes.push(chip(FAVORITAS, 'Mis favoritas', favN, true)); }
     this._grupos.forEach(g => { const n = cuenta(g); if (n > 0 || this._grupoSel === g) { partes.push(chip(g, g, n, false)); } });
     caja.innerHTML = partes.join('');
   }
@@ -359,8 +342,8 @@ export default class AplicacionesWebPart extends BaseClientSideWebPart<IAplicaci
 
     const bloques: string[] = [];
     const sel = this._grupoSel;
-    const favs = filtradas.filter(a => this._esFav(a.Id)).sort((a, b) => this._orden(a, b));
-    if (this._favoritas.length && (sel === '' || sel === FAVORITAS) && favs.length) {
+    const favs = filtradas.filter(a => this._esFav(a)).sort((a, b) => this._orden(a, b));
+    if (this._hayFavs() && (sel === '' || sel === FAVORITAS) && favs.length) {
       bloques.push(`<section class="apps-grupo fav"><h3>Mis favoritas <span class="apps-n">${favs.length}</span></h3>
         <div class="apps-grid">${favs.map(a => this._tarjeta(a)).join('')}</div></section>`);
     }

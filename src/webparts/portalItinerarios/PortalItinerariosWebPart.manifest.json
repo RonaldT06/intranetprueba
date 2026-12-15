@@ -1,0 +1,35 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/spfx/client-side-web-part-manifest.schema.json",
+  "id": "fafeafd6-ec73-42b6-83b2-020a2ac4b822",
+  "alias": "PortalItinerariosWebPart",
+  "componentType": "WebPart",
+  "version": "*",
+  "manifestVersion": 2,
+  "requiresCustomScript": false,
+  "supportedHosts": ["SharePointWebPart", "TeamsPersonalApp", "TeamsTab", "SharePointFullPage"],
+  "supportsThemeVariants": true,
+  "supportsFullBleed": true,
+  "preconfiguredEntries": [
+    {
+      "groupId": "5c03119e-3074-46fd-976b-c60198311f70",
+      "group": { "default": "Advanced" },
+      "title": { "default": "Portal de itinerarios (formulario)" },
+      "description": { "default": "Página única sin menús, con el diseño de la intranet, que muestra un formulario de Microsoft Forms" },
+      "officeFabricIconFontName": "ReminderTime",
+      "properties": {
+        "etiqueta": "STEN Colombia",
+        "titulo": "Portal de Itinerarios Colombia",
+        "subtitulo": "Registra tu itinerario de viaje de forma rápida y ordenada.",
+        "textoBoton": "Diligenciar el formulario",
+        "imagenFondo": "",
+        "formTitulo": "Formulario de itinerarios",
+        "formIntro": "Completa todos los campos y envía el formulario. Recibirás la confirmación al terminar.",
+        "urlFormulario": "",
+        "alto": 1100,
+        "notasTitulo": "Antes de empezar",
+        "notas": "Ten a la mano las fechas y los destinos de tu viaje.\nRevisa que tus datos de contacto sean correctos.\nUsa tu cuenta de STEN para enviar el formulario.",
+        "pie": "STEN Formwork Systems · Colombia"
+      }
+    }
+  ]
+}

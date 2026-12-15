@@ -24,7 +24,7 @@ Despliegue: subir el `.sppkg` al catálogo del Intranet **y** al del tenant → 
 
 - `src/webparts/<nombre>/` — un webpart por carpeta (manifest con su GUID). Inicio: bienvenida, accesosRapidos, noticias, heroInicio, avisosUrgentes, mapaGlobal, directorio. Secciones: areas, documentos, aplicaciones, soporteTI, directorioCompleto, organigrama, noticiaDetalle. Sitios de área: informacionArea, equipoArea, portadaArea, documentosCarpetas.
 - `src/extensions/` — `stenHeader` (menú superior), `stenFooter` (barra inferior con relojes y redes), `stenBuzonSugerencias`. Se registran **a mano por REST** como acciones personalizadas (ver `docs/01-entorno-y-despliegue.md`, sección 23).
-- `src/common/` — utilidades compartidas: `anchoCompleto.ts`, `noticiasUtil.ts`, `organigramaVista.ts`, `paises.ts`, `desplazar.ts`.
+- `src/common/` — utilidades compartidas: `funciones.ts` (interruptores para ocultar/mostrar Organigrama y buzón de sugerencias), `appsFavoritas.ts` (favoritas por persona, compartidas por la página Aplicaciones y la barra «Mis favoritas» del encabezado), `anchoCompleto.ts`, `noticiasUtil.ts`, `organigramaVista.ts`, `paises.ts`, `desplazar.ts`.
 - `scripts/` — scripts de aprovisionamiento (`provision-*.js`, `arreglar-noticias.js`, `mover-*.js`…). Se **pegan en la consola del navegador** (F12, `allow pasting`) estando en el Intranet; son repetibles.
 - `docs/` — guía por temas; `documentacion/` — guía rápida en PDF para usuarios.
 

@@ -10,6 +10,7 @@ import { SPHttpClient, SPHttpClientResponse, MSGraphClientV3 } from '@microsoft/
 import { anchoCompleto, IAnchoCompleto } from '../../common/anchoCompleto';
 import { OrganigramaVista, ESTILO_ORGANIGRAMA } from '../../common/organigramaVista';
 import { paisDe, banderaSvg, IPais } from '../../common/paises';
+import { FUNCIONES } from '../../common/funciones';
 
 export interface IEquipoAreaWebPartProps {
   titulo: string;
@@ -351,7 +352,7 @@ export default class EquipoAreaWebPart extends BaseClientSideWebPart<IEquipoArea
           <div class="eq-acc">
             <a class="eq-primario" href="https://teams.microsoft.com/l/chat/0/0?users=${encodeURIComponent(p.email)}" target="_blank" rel="noopener noreferrer" title="Chatear en Teams">${icoChat}Teams</a>
             <a class="eq-ico" href="mailto:${this._esc(p.email)}" title="Enviar correo" aria-label="Enviar correo a ${this._esc(p.nombre)}">${icoMail}</a>
-            <a class="eq-ico" href="${this._esc(urlOrg)}" title="Ver en el organigrama" aria-label="Ver a ${this._esc(p.nombre)} en el organigrama">${icoOrg}</a>
+            ${FUNCIONES.organigrama ? `<a class="eq-ico" href="${this._esc(urlOrg)}" title="Ver en el organigrama" aria-label="Ver a ${this._esc(p.nombre)} en el organigrama">${icoOrg}</a>` : ''}
           </div>
         </div>
       </article>`;
@@ -441,7 +442,8 @@ export default class EquipoAreaWebPart extends BaseClientSideWebPart<IEquipoArea
     const titulo = p.titulo !== undefined ? p.titulo : 'Equipo';
     const intro = p.intro !== undefined ? p.intro : 'Las personas del área, cómo contactarlas y cómo está organizado el equipo.';
     const ancla = (p.ancla || 'equipo').replace(/[^a-z0-9_-]/gi, '') || 'equipo';
-    const hayJefe = !!(p.jefeRaiz || '').trim();
+    // La pestaña «Organigrama» se oculta con el interruptor de src/common/funciones.ts (las personas siguen saliendo del jefe raíz).
+    const hayJefe = !!(p.jefeRaiz || '').trim() && FUNCIONES.organigrama;
     this._pestana = (p.vistaInicial === 'personas' || !hayJefe) ? 'personas' : 'organigrama';
     this._vistaIniciada = false;
     if (this._vista) { this._vista.liberar(); this._vista = undefined; }

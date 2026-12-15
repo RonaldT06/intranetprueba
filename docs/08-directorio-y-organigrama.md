@@ -78,3 +78,23 @@ Sí es posible: el árbol sale del campo **Administrador (manager)** de cada cue
 **Despliegue:** `npm run build` → subir `mi-webpart.sppkg` 1.0.0.43 a los catálogos del Intranet y del tenant → **Implementar** → Ctrl+F5. Incluye también la 1.0.0.42 (noticias `?n=`) si aún no se había desplegado.
 
 **Si un celular no aparece:** el campo «Teléfono móvil» del usuario en Microsoft 365 / Entra ID está vacío; hay que rellenarlo allí (el Directorio lo lee de ese campo, no de SharePoint).
+
+## 53. Ocultar por ahora el Organigrama y el buzón de sugerencias (paquetes 1.0.0.46 y 1.0.0.47, diciembre 2026)
+
+**Qué se pidió:** esconder el Organigrama y el botón de sugerencias sin borrar nada, para habilitarlos más adelante.
+
+**Cómo quedó:** un solo archivo de interruptores, `src/common/funciones.ts`:
+
+```ts
+export const FUNCIONES = {
+  organigrama: false,        // menú «Organigrama» y acceso «Organigrama» en las tarjetas de personas
+  buzonSugerencias: false    // botón flotante del buzón de sugerencias
+};
+```
+
+- **Organigrama oculto** (`organigrama: false`): desaparece la opción del menú superior (`StenHeader`) y el enlace «Organigrama» de las tarjetas del **Directorio completo** y del **Equipo** de los sitios de área. La página `SitePages/Organigrama.aspx` y el webpart siguen intactos (quien tenga la dirección todavía puede abrirla). En los sitios de área (Informática, Comercial…) también se oculta la pestaña **Organigrama** del bloque Equipo y queda solo **Personas** (la lista sigue saliendo del jefe raíz y los departamentos).
+- **Buzón oculto** (`buzonSugerencias: false`): la extensión `StenBuzonSugerencias` sale en el primer renglón de `onInit` y no pinta el botón. La lista `Sugerencias` y el flujo de Power Automate (sección 50) no se tocan, así que no se pierde nada.
+
+**Para volver a habilitar:** poner el interruptor en `true`, subir la versión del paquete, `npm run build`, subir `mi-webpart.sppkg` a los catálogos del Intranet y del tenant → **Implementar** → Ctrl+F5. No hace falta volver a registrar nada en SharePoint ni ejecutar scripts.
+
+**Despliegue ahora:** `npm run build` → subir `mi-webpart.sppkg` 1.0.0.47 a los catálogos → **Implementar** → Ctrl+F5.

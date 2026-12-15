@@ -185,6 +185,14 @@
           "manifest": "./src/webparts/informacionArea/InformacionAreaWebPart.manifest.json"
         }
       ]
+    },
+    "portal-itinerarios-web-part": {
+      "components": [
+        {
+          "entrypoint": "./lib/webparts/portalItinerarios/PortalItinerariosWebPart.js",
+          "manifest": "./src/webparts/portalItinerarios/PortalItinerariosWebPart.manifest.json"
+        }
+      ]
     }
   },
   "externals": {},

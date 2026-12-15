@@ -7,6 +7,7 @@ import {
 import { SPHttpClient, SPHttpClientResponse, MSGraphClientV3 } from '@microsoft/sp-http';
 import { anchoCompleto, IAnchoCompleto } from '../../common/anchoCompleto';
 import { paisDe, banderaSvg, IPais } from '../../common/paises';
+import { FUNCIONES } from '../../common/funciones';
 
 export interface IDirectorioCompletoWebPartProps {
   titulo: string;
@@ -431,7 +432,7 @@ export default class DirectorioCompletoWebPart extends BaseClientSideWebPart<IDi
           <div class="dir-contacto">
             <a class="dir-primario" href="https://teams.microsoft.com/l/chat/0/0?users=${encodeURIComponent(p.email)}" target="_blank" rel="noopener noreferrer" title="Chatear en Teams">${icoChat}Teams</a>
             <a href="mailto:${this._esc(p.email)}" title="Enviar correo">${icoMail}Correo</a>
-            <a href="${this._esc(urlOrg)}" title="Ver en el organigrama">${icoOrg}Organigrama</a>
+            ${FUNCIONES.organigrama ? `<a href="${this._esc(urlOrg)}" title="Ver en el organigrama">${icoOrg}Organigrama</a>` : ''}
           </div>
         </div>
       </div>`;

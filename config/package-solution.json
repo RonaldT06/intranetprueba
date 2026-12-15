@@ -3,7 +3,7 @@
   "solution": {
     "name": "mi-webpart-client-side-solution",
     "id": "20dd2529-4073-4d25-b357-8725c3c37dd6",
-    "version": "1.0.0.43",
+    "version": "1.0.0.48",
     "includeClientSideAssets": true,
     "skipFeatureDeployment": true,
     "isDomainIsolated": false,
@@ -30,7 +30,7 @@
         "title": "mi-webpart Feature",
         "description": "The feature that activates elements of the mi-webpart solution.",
         "id": "02e85c50-c652-4c26-8791-47b5285e360e",
-        "version": "1.0.0.43",
+        "version": "1.0.0.48",
         "assets": {
           "elementManifests": [
             "elements.xml",
